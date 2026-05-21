@@ -28,6 +28,13 @@ CREATE TABLE buses (
   capacity INT NOT NULL DEFAULT 40,
   route_id INT,
   driver_id INT,
+  registration_number VARCHAR(100),
+  bus_model VARCHAR(100),
+  manufacturer VARCHAR(100),
+  manufactured_year INT,
+  insurance_company VARCHAR(100),
+  insurance_policy_number VARCHAR(100),
+  insurance_expiry DATE,
   status VARCHAR(30) NOT NULL DEFAULT 'active',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE SET NULL
@@ -115,9 +122,9 @@ INSERT INTO routes (route_name, start_point, end_point, estimated_time, fare) VA
 ('North Campus Route', 'College Gate', 'North Hostel', '30 mins', 25.00),
 ('East Campus Route', 'College Gate', 'East Block', '35 mins', 30.00);
 
-INSERT INTO buses (bus_number, capacity, route_id, status) VALUES
-('BUS101', 45, 1, 'active'),
-('BUS202', 40, 2, 'active');
+INSERT INTO buses (bus_number, capacity, route_id, driver_id, registration_number, bus_model, manufacturer, manufactured_year, insurance_company, insurance_policy_number, insurance_expiry, status) VALUES
+('BUS101', 45, 1, NULL, 'KA01-AB1234', 'Volvo 9700', 'Volvo', 2020, 'ABC Insurance', 'POL1234', '2025-12-31', 'active'),
+('BUS202', 40, 2, NULL, 'KA02-CD5678', 'Mercedes-Benz Intouro', 'Mercedes-Benz', 2019, 'XYZ Insurance', 'POL5678', '2025-11-30', 'active');
 
 INSERT INTO drivers (name, email, password, phone, license_number, assigned_bus_id) VALUES
 ('Rahul Kumar', 'driver1@example.com', '$2b$10$5E5Jj0pF8Og1rhpFkbOr7OsnssV2oJ333E4DBjWe6DaaB78nHge2C', '9876543210', 'DL123456', 1);

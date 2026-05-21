@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Toast from '../components/ui/Toast';
@@ -9,8 +9,14 @@ function Login() {
   const [role, setRole] = useState('admin');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user) {
+      navigate('/', { replace: true });
+    }
+  }, [user, navigate]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -18,10 +24,12 @@ function Login() {
     setLoading(true);
 
     try {
-      await login(email, password, role);
+      await login(email.trim(), password, role);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Unable to sign in');
+      const message = err.response?.data?.message || err.message || 'Unable to sign in';
+      setError(message);
+      console.error('Login error:', err);
     } finally {
       setLoading(false);
     }

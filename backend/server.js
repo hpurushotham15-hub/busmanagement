@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const path = require('path');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const studentRoutes = require('./routes/studentRoutes');
@@ -11,7 +12,7 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const { errorHandler } = require('./middleware/errorMiddleware');
 
-dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, './.env') });
 
 const app = express();
 app.use(cors());

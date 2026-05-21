@@ -31,15 +31,15 @@ function Dashboard() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <div className="rounded-3xl bg-white p-6 shadow-sm">
           <h3 className="text-sm uppercase tracking-wide text-slate-500">Total Students</h3>
-          <p className="mt-3 text-3xl font-semibold text-slate-900">{stats.student_count}</p>
+          <p className="mt-3 text-3xl font-semibold text-slate-900">{stats?.student_count ?? 0}</p>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-sm">
           <h3 className="text-sm uppercase tracking-wide text-slate-500">Total Drivers</h3>
-          <p className="mt-3 text-3xl font-semibold text-slate-900">{stats.driver_count}</p>
+          <p className="mt-3 text-3xl font-semibold text-slate-900">{stats?.driver_count ?? 0}</p>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-sm">
           <h3 className="text-sm uppercase tracking-wide text-slate-500">Pending Payments</h3>
-          <p className="mt-3 text-3xl font-semibold text-slate-900">{stats.pending_payments}</p>
+          <p className="mt-3 text-3xl font-semibold text-slate-900">{stats?.pending_payments ?? 0}</p>
         </div>
       </div>
 

@@ -25,7 +25,9 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password, role) => {
     const response = await api.post('/auth/login', { email, password, role });
-    setToken(response.data.token);
+    const receivedToken = response.data.token;
+    api.defaults.headers.common.Authorization = `Bearer ${receivedToken}`;
+    setToken(receivedToken);
     setUser(response.data.user);
   };
 
